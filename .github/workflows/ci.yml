@@ -1,0 +1,52 @@
+name: Accounts module tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  accounts-tests:
+    name: Accounts module specs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out framework test harness
+        uses: actions/checkout@v4
+        with:
+          repository: Obelisk-Framework/framework
+          ref: main
+          path: framework
+
+      - name: Check out Accounts module
+        uses: actions/checkout@v4
+        with:
+          path: framework/modules/oblsk_accounts
+
+      - name: Check out Characters module dependency
+        uses: actions/checkout@v4
+        with:
+          repository: Obelisk-Framework/oblsk_characters
+          ref: master
+          path: framework/modules/oblsk_characters
+
+      - name: Install Lua 5.4
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+
+      - name: Run existing Accounts specs
+        working-directory: framework/modules/oblsk_accounts
+        run: |
+          set -euo pipefail
+          mapfile -d '' specs < <(find tests -type f -name '*_spec.lua' -print0 | sort -z)
+          if [ "${#specs[@]}" -eq 0 ]; then
+            echo 'No Accounts specs found' >&2
+            exit 1
+          fi
+          for spec in "${specs[@]}"; do
+            lua5.4 "$PWD/$spec"
+          done
