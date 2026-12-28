@@ -47,6 +47,14 @@ jobs:
             echo 'No Accounts specs found' >&2
             exit 1
           fi
+          failed=0
           for spec in "${specs[@]}"; do
-            lua5.4 "$PWD/$spec"
+            echo "Running $spec"
+            if lua5.4 "$PWD/$spec"; then
+              echo "PASS: $spec"
+            else
+              echo "FAIL: $spec"
+              failed=1
+            fi
           done
+          exit "$failed"
