@@ -12,3 +12,9 @@ restart `core` (or the whole server).
 
 ## Usage
 Other modules read the current player's account via `AccountService.getAccountId(source)`.
+
+## License
+
+The original code in this repository is licensed under the [Mozilla Public License 2.0](LICENSE).
+
+Obelisk Framework is a product by [LYROS LLC](https://lyros.ch).
