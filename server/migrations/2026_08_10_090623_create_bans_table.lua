@@ -3,7 +3,7 @@ return {
     up = function()
         Schema.create('bans', function(table)
             table:id()
-            table:integer('account_id'):nullable()
+            table:uuid('account_id'):nullable()
             table:string('identifier_type', 50):nullable()
             table:string('identifier_value', 255):nullable()
             table:text('reason')

@@ -3,7 +3,7 @@ return {
     up = function()
         Schema.create('account_identifiers', function(table)
             table:id()
-            table:integer('account_id')
+            table:uuid('account_id')
             table:string('type', 50)
             table:string('value', 255)
             table:timestamps()

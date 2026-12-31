@@ -7,7 +7,7 @@ return {
     up = function()
         Schema.create('moderation_logs', function(table)
             table:id()
-            table:integer('account_id')
+            table:uuid('account_id')
             table:string('type', 10) -- 'warn' | 'kick', enforced at the service layer
             table:text('reason')
             table:string('issued_by', 255)
