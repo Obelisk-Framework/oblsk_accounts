@@ -65,8 +65,8 @@ end, false)
 RegisterCommand('unban', function(source, args)
     if not isAdmin(source) then return end
 
-    local banId = tonumber(args[1])
-    if not banId then
+    local banId = args[1]
+    if not UUID.isValid(banId) then
         print('Usage: /unban <banId>')
         return
     end

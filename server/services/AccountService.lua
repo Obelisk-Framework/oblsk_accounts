@@ -36,7 +36,7 @@ end
 --- account, or reported as a conflict (never merged) if linked to a
 --- different account.
 --- @param identifiers table[] from parseIdentifiers
---- @return number|nil accountId
+--- @return string|nil accountId
 --- @return table[]|nil conflicts entries shaped { type, value, expectedAccountId, actualAccountId }
 --- @return string|nil err set only when accountId is nil
 function AccountService.findOrCreateAccount(identifiers)
@@ -81,7 +81,7 @@ end
 
 --- Returns the first active (not revoked, not expired) ban matching either
 --- accountId or any of the raw identifiers on this connection.
---- @param accountId number|nil
+--- @param accountId string|nil
 --- @param identifiers table[] from parseIdentifiers
 --- @return table|nil ban row
 function AccountService.checkBan(accountId, identifiers)
@@ -111,7 +111,7 @@ function AccountService.checkBan(accountId, identifiers)
     return nil
 end
 
---- @param target table either { accountId = number } or { type = string, value = string }
+--- @param target table either { accountId = string } or { type = string, value = string }
 --- @param reason string
 --- @param issuedBy string
 --- @param expiresAt string|nil datetime string, nil = permanent
@@ -127,7 +127,7 @@ function AccountService.ban(target, reason, issuedBy, expiresAt)
     return Ban:create(attributes)
 end
 
---- @param banId number
+--- @param banId string
 function AccountService.unban(banId)
     return Ban:where('id', banId):update({ revoked_at = Database.now() })
 end
@@ -150,7 +150,7 @@ end
 --- Best-effort display name for a ban/log row: the first non-deleted
 --- character on that account, or nil if the account has none yet (bans can
 --- predate character creation, e.g. an identifier-only ban).
---- @param accountId number|nil
+--- @param accountId string|nil
 --- @return string|nil
 local function characterDisplayName(accountId)
     if not accountId then return nil end
@@ -177,14 +177,14 @@ function AccountService.listModerationLogs()
     return rows
 end
 
---- @param accountId number
+--- @param accountId string
 --- @param reason string
 --- @param issuedBy string
 function AccountService.warn(accountId, reason, issuedBy)
     return ModerationLog:create({ account_id = accountId, type = 'warn', reason = reason, issued_by = issuedBy })
 end
 
---- @param accountId number
+--- @param accountId string
 --- @param reason string
 --- @param issuedBy string
 function AccountService.logKick(accountId, reason, issuedBy)
